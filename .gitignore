@@ -53,3 +53,9 @@ rsconnect/
 src/*.o
 src/*.so
 src/*.dll
+
+#Downloaded raw data
+data/raw/
+
+#intermediate analysis outputs
+data/processed
