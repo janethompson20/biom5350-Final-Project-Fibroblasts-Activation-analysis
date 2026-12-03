@@ -1,0 +1,3 @@
+condition	filename	url	filepath
+Unactivated	GSE305411_WT_Unactivated_H3K27ac_RepsMerged_CPM.bw	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE305nnn/GSE305411/suppl/GSE305411_WT_Unactivated_H3K27ac_RepsMerged_CPM.bw	data/raw/GSE305411_WT_Unactivated_H3K27ac_RepsMerged_CPM.bw
+Activated	GSE305411_WT_Activated_H3K27ac_RepsMerged_CPM.bw	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE305nnn/GSE305411/suppl/GSE305411_WT_Activated_H3K27ac_RepsMerged_CPM.bw	data/raw/GSE305411_WT_Activated_H3K27ac_RepsMerged_CPM.bw

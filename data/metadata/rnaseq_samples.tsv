@@ -1,0 +1,7 @@
+accession	condition	replicate	filename	url	filepath
+GSM9176710	Unactivated	1	GSM9176710_WT_Unactivated_Rep1_abundance.tsv.gz	https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9176nnn/GSM9176710/suppl/GSM9176710_WT_Unactivated_Rep1_abundance.tsv.gz	data/raw/GSM9176710_WT_Unactivated_Rep1_abundance.tsv.gz
+GSM9176711	Unactivated	2	GSM9176711_WT_Unactivated_Rep2_abundance.tsv.gz	https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9176nnn/GSM9176711/suppl/GSM9176711_WT_Unactivated_Rep2_abundance.tsv.gz	data/raw/GSM9176711_WT_Unactivated_Rep2_abundance.tsv.gz
+GSM9176712	Unactivated	3	GSM9176712_WT_Unactivated_Rep3_abundance.tsv.gz	https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9176nnn/GSM9176712/suppl/GSM9176712_WT_Unactivated_Rep3_abundance.tsv.gz	data/raw/GSM9176712_WT_Unactivated_Rep3_abundance.tsv.gz
+GSM9176713	Activated	1	GSM9176713_WT_Activated_Rep1_abundance.tsv.gz	https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9176nnn/GSM9176713/suppl/GSM9176713_WT_Activated_Rep1_abundance.tsv.gz	data/raw/GSM9176713_WT_Activated_Rep1_abundance.tsv.gz
+GSM9176714	Activated	2	GSM9176714_WT_Activated_Rep2_abundance.tsv.gz	https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9176nnn/GSM9176714/suppl/GSM9176714_WT_Activated_Rep2_abundance.tsv.gz	data/raw/GSM9176714_WT_Activated_Rep2_abundance.tsv.gz
+GSM9176715	Activated	3	GSM9176715_WT_Activated_Rep3_abundance.tsv.gz	https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9176nnn/GSM9176715/suppl/GSM9176715_WT_Activated_Rep3_abundance.tsv.gz	data/raw/GSM9176715_WT_Activated_Rep3_abundance.tsv.gz
