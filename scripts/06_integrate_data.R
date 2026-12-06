@@ -26,3 +26,9 @@ write.table(
 saveRDS(integrated_df,
         "data/processed/integrated_results.rds")
 
+#session info
+writeLines(
+    capture.output(sessionInfo()),
+    "results/06_session_info.txt"
+)
+

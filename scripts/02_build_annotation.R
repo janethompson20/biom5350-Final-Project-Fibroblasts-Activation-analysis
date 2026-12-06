@@ -43,3 +43,8 @@ write.table(
     quote = FALSE
 )
 
+#session info
+writeLines(
+    capture.output(sessionInfo()),
+    "results/02_session_info.txt"
+)

@@ -226,4 +226,8 @@ all_null <- c(
 
 saveRDS(all_null, "data/processed/null_distributions.rds")
 
-
+#session info
+writeLines(
+    capture.output(sessionInfo()),
+    "results/08_session_info.txt"
+)

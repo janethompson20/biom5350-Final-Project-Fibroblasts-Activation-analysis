@@ -86,6 +86,11 @@ write.table(
 
 unique(fibrosis_sets$db_version)
 
+#session info
+writeLines(
+    capture.output(sessionInfo()),
+    "results/07_session_info.txt"
+)
 
 
 

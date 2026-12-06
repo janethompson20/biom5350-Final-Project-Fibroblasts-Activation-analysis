@@ -85,3 +85,9 @@ write.table(
 )
 
 saveRDS(h3k27ac_df, "data/processed/h3k27ac_results.rds")
+
+#session info
+writeLines(
+    capture.output(sessionInfo()),
+    "results/05_session_info.txt"
+)

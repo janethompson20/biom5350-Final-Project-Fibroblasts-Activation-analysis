@@ -181,3 +181,9 @@ ggsave(
     height = 6,
     dpi = 300
 )
+
+#session info
+writeLines(
+    capture.output(sessionInfo()),
+    "results/03_session_info.txt"
+)
