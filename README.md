@@ -5,19 +5,19 @@ Integration of RNA-seq and H3K27ac ChIP-seq during fibroblast activation
 The analysis requires R and the following packages.
 
 #### CRAN packages
-install.packages(c("ggplot2", "ggrepel", "msigdbr"))
+	install.packages(c("ggplot2", "ggrepel", "msigdbr"))
 #### Bioconductor packages
-install.packages("BiocManager")
+	install.packages("BiocManager")
 
-BiocManager::install(c(
-    "AnnotationHub",
-    "ensembldb",
-    "tximport",
-    "DESeq2",
-    "GenomicRanges",
-    "GenomeInfoDb",
-    "rtracklayer"
-))
+	BiocManager::install(c(
+	    "AnnotationHub",
+	    "ensembldb",
+	    "tximport",
+	    "DESeq2",
+	    "GenomicRanges",
+	    "GenomeInfoDb",
+	    "rtracklayer"
+	))
 
 ### Running the analysis
 From the repository root, execute:  
