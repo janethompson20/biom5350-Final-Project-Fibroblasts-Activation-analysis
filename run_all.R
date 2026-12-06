@@ -57,7 +57,8 @@ expected_outputs <- list(
         "results/figures/overall_scatterplot.png",
         "results/figures/fibrosis_scatterplot.png",
         "results/figures/individual_scatterplots.png",
-        "results/figures/fibrosis_null_distribution.png"
+        "results/figures/fibrosis_null_distribution.png",
+        "results/figures/combined_figure.png"
     )
 )
 
@@ -113,9 +114,4 @@ for (script in script_paths) {
 
 message("Pipeline completed successfully.")
 
-#recording package versions
-writeLines(
-    capture.output(sessionInfo()),
-    "results/session_info.txt"
-)
 

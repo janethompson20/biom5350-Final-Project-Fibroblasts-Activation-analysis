@@ -2,6 +2,7 @@
 #loading libraries and data
 library(ggplot2)
 library(ggrepel)
+library(patchwork)
 
 integrated_df <- read.delim("results/tables/integrated_results.tsv")
 
@@ -132,14 +133,14 @@ individual_df <- merge(
 )
 
 set_labels <- c(
-    "ECM_REMODELING" = "ECM remodeling",
-    "GOBP_COLLAGEN_FIBRIL_ORGANIZATION" = "Collagen organization",
-    "GOBP_RESPONSE_TO_TRANSFORMING_GROWTH_FACTOR_BETA" = "Response to TGF-beta",
+    "ECM_REMODELING" = "ECM\nremodeling",
+    "GOBP_COLLAGEN_FIBRIL_ORGANIZATION" = "Collagen\norganization",
+    "GOBP_RESPONSE_TO_TRANSFORMING_GROWTH_FACTOR_BETA" = "Response to\nTGF-beta",
     "HALLMARK_EPITHELIAL_MESENCHYMAL_TRANSITION" = "EMT",
-    "HALLMARK_TGF_BETA_SIGNALING" = "TGF-beta signaling"
+    "HALLMARK_TGF_BETA_SIGNALING" = "TGF-beta\nsignaling"
 )
 
-individual_plot <- ggplot(
+individual_scatterplots <- ggplot(
     individual_df,
     aes(x = h3k27ac_log2FC, y = log2FoldChange)
 ) +
@@ -147,12 +148,18 @@ individual_plot <- ggplot(
     geom_hline(yintercept = 0, linetype = "dashed") +
     geom_vline(xintercept = 0, linetype = "dashed") +
     facet_wrap(
-    ~ analysis_set,
-    ncol = 3,
-    labeller = labeller(analysis_set = set_labels)
-) +
-    theme_classic()
+        ~ analysis_set,
+        ncol = 3,
+        labeller = labeller(analysis_set = set_labels)
+    ) +
+    theme_classic() +
+    theme(
+        strip.background = element_rect(fill = "grey95", color = "black"),
+        strip.text = element_text(face = "bold", size = 10),
+        aspect.ratio = 0.75
+    )
 
+# Extract individual gene-set statistics
 panel_stats <- subset(
     correlation_results,
     gene_set != "COMBINED_FIBROSIS"
@@ -160,36 +167,23 @@ panel_stats <- subset(
 
 panel_stats$analysis_set <- panel_stats$gene_set
 
+# Construct statistical labels
 panel_stats$label <- paste0(
     "rho = ", round(panel_stats$observed_rho, 3),
     "\nn = ", panel_stats$n_genes,
     "\nFDR = ", signif(panel_stats$padj, 2)
 )
 
-individual_scatterplots <- individual_plot +
+# Add statistics to each panel
+individual_scatterplots <- individual_scatterplots +
     geom_text(
         data = panel_stats,
         aes(x = -Inf, y = Inf, label = label),
         inherit.aes = FALSE,
         hjust = -0.1,
         vjust = 1.2,
-        size = 3
+        size = 3.5
     )
-
-#--------------------------------------------------------------------------
-###saving plots
-
-ggsave("results/figures/overall_scatterplot.png",
-       overall_scatterplot,
-       width = 7, height = 6, dpi = 300)
-
-ggsave("results/figures/fibrosis_scatterplot.png",
-       fibrosis_scatterplot,
-       width = 7, height = 6, dpi = 300)
-
-ggsave("results/figures/individual_scatterplots.png",
-       individual_scatterplots,
-       width = 12, height = 8, dpi = 300)
 
 #--------------------------------------------------------------------------
 ###Random distribution plot 
@@ -198,8 +192,16 @@ null_df <- data.frame(
     random_rho = all_null[["COMBINED_FIBROSIS"]]
 )
 
+# Get histogram counts so we can place the red-line label nicely
+hist_info <- hist(null_df$random_rho, breaks = 50, plot = FALSE)
+label_y <- max(hist_info$counts) * 0.92
+
 null_plot <- ggplot(null_df, aes(x = random_rho)) +
-    geom_histogram(bins = 50, fill = "grey70", color = "white") +
+    geom_histogram(
+        bins = 50,
+        fill = "grey70",
+        color = "white"
+    ) +
     geom_vline(
         xintercept = fibrosis_stats$observed_rho,
         color = "firebrick",
@@ -209,17 +211,39 @@ null_plot <- ggplot(null_df, aes(x = random_rho)) +
         xintercept = fibrosis_stats$null_mean,
         linetype = "dashed"
     ) +
+    scale_y_continuous(
+        expand = expansion(mult = c(0, 0.05))
+    ) +
     labs(
         title = "Combined fibrosis gene-set randomization",
-        subtitle = paste0("Empirical p = ",
-                          signif(fibrosis_stats$empirical_p, 3)),
+        subtitle = paste0(
+            "Empirical p = ",
+            signif(fibrosis_stats$empirical_p, 3)
+        ),
         x = "Spearman correlation",
         y = "Frequency"
     ) +
     theme_classic()
 
 #--------------------------------------------------------------------------
-###saving plots
+###making combined figure
+
+combined_figure <- wrap_plots(
+    A = overall_scatterplot,
+    B = null_plot,
+    C = fibrosis_scatterplot,
+    D = individual_scatterplots,
+    design = "ABC
+              DDD",
+    heights = c(1, 1.7)
+) +
+    plot_annotation(tag_levels = "A") &
+    theme(
+        plot.tag = element_text(face = "bold", size = 16)
+    )
+
+#--------------------------------------------------------------------------
+#saving figures
 
 ggsave("results/figures/overall_scatterplot.png",
        overall_scatterplot,
@@ -237,6 +261,14 @@ ggsave(
     "results/figures/fibrosis_null_distribution.png",
     plot = null_plot,
     width = 7, height = 5, dpi = 300
+)
+
+ggsave(
+    "results/figures/combined_figure.png",
+    plot = combined_figure,
+    width = 16,
+    height = 12,
+    dpi = 300
 )
 
 #session info
