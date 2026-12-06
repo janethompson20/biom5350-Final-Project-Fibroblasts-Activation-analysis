@@ -1,12 +1,12 @@
 # biom5350-Final-Project-Fibroblasts-Activation-analysis
 Integration of RNA-seq and H3K27ac ChIP-seq during fibroblast activation
 
-###Packages used
+### Packages used
 The analysis requires R and the following packages.
 
-####CRAN packages
+#### CRAN packages
 install.packages(c("ggplot2", "ggrepel", "msigdbr"))
-####Bioconductor packages
+#### Bioconductor packages
 install.packages("BiocManager")
 
 BiocManager::install(c(
@@ -19,7 +19,7 @@ BiocManager::install(c(
     "rtracklayer"
 ))
 
-###Running the analysis
+### Running the analysis
 From the repository root, execute:  
  
         Rscript run_all.R
@@ -28,7 +28,7 @@ To rerun analysis, execute:
 
         Rscript run_all.R --force
 
-###Repository structure
+### Repository structure
 
 ```text
 fibroblast-activation-analysis/
@@ -53,7 +53,7 @@ fibroblast-activation-analysis/
 - `results/`: R session information.
 - `run_all.R`: Main pipeline execution script.
 
-###Data sources
+### Data sources
 Publicly available RNA-seq and H3K27ac ChIP-seq data were obtained from NCBI Gene Expression Omnibus (GEO).
 
 | Dataset | Accession | Samples |
