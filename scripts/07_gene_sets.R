@@ -1,6 +1,6 @@
 ###Obtaining fibrosis-associated gene sets
 #loading libraries and data
-library(msigdbr)
+library(msigdbr) #provides access to Molecular Signatures Database (MSigDB)
 integrated_df <- read.delim("results/tables/integrated_results.tsv")
 
 # Retrieve human Hallmark gene sets
@@ -46,7 +46,7 @@ fibrosis_sets$analysis_set[
 
 ##removing duplicates from the gene sets
 # Retain gene-set names and Ensembl gene IDs
-gene_sets <- unique(
+gene_sets <- unique( #removes duplicates within each gene set
     fibrosis_sets[, c("analysis_set", "ensembl_gene")]
 )
 

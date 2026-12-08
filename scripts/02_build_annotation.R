@@ -1,18 +1,18 @@
 ###Gene annotation of RNA-seq data
 ##loading ensembl version 109
 #loading libraries
-library(AnnotationHub)
-library(ensembldb)
+library(AnnotationHub) #provides access to public genomic annotation resources
+library(ensembldb) #functions for accessing and extracting Ensembl gene and transcript annotations
 
 # Ensembl 109 provided 100% exact transcript ID coverage
-ah <- AnnotationHub()
-edb109 <- ah[["AH109606"]]
+ah <- AnnotationHub() #initializes access to ah
+edb109 <- ah[["AH109606"]] #retrieves Ensembl version 109 annotation resource
 
 # Verify annotation metadata
 metadata(edb109)
 
 #extracting annotation information
-annotation109 <- transcripts(
+annotation109 <- transcripts( #transcripts() gets annotations from Ensembl database
     edb109,
     columns = c("tx_id", "tx_id_version",
                 "gene_id", "gene_name"),

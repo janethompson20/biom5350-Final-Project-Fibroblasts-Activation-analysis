@@ -2,17 +2,14 @@
 
 ###Downloading RNA-seq data (GEONNNNN)
 ##Creating directory
-#define directory
-raw_dir <- "data/raw"
-#create directory if it does not already exist
-dir.create(raw_dir, recursive = T, showWarnings = F)
-#verify
-dir.exists(raw_dir)
+raw_dir <- "data/raw" #defining directory
+dir.create(raw_dir, recursive = T, showWarnings = F) #creating directory if it doesn't exist 
+dir.exists(raw_dir) #verify (returns TRUE if directory is present)
 
 ##Defining RNA-seq samples
-# Define RNA-seq sample metadata
+#Define RNA-seq sample metadata
 samples <- data.frame(
-    accession = paste0("GSM", 9176710:9176715),
+    accession = paste0("GSM", 9176710:9176715), 
     condition = rep(c("Unactivated", "Activated"), each = 3),
     replicate = rep(1:3, times = 2))
 
@@ -38,7 +35,7 @@ samples$url <- paste0(
     samples$filename)
 
 # Define local destination paths
-samples$filepath <- file.path(raw_dir, samples$filename)
+samples$filepath <- file.path(raw_dir, samples$filename) #combines directory and filenames 
 
 print(samples$url)
 print(samples$filepath)
@@ -58,17 +55,16 @@ for (i in seq_len(nrow(samples))) {
 ##Verifying RNA-seq content
 # Inspect column names in each RNA-seq file
 for (file in samples$filepath) {
-    print(basename(file))
+    print(basename(file)) #extracts file name from full path
     print(colnames(read.delim(file, nrows = 1))) #read.delim decompressed files - no need to use gunzip
 }
 
 
 ###Downloading H3K27ac ChIP-seq data (GSE305411)
-
 ##Defining ChIP-seq files
 # Define ChIP-seq metadata
 chip_samples <- data.frame(
-    condition = c("Unactivated", "Activated"))
+    condition = c("Unactivated", "Activated")) #BigWig files are merged replicates so you only need one file per condition
 
 chip_samples$filename <- paste0(
     "GSE305411_WT_",

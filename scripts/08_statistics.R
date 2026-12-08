@@ -13,19 +13,19 @@ gene_sets <- read.delim(
 #combined gene sets
 #------------------------------------------------------------------------------
 
-##hypothesis 1
+##hypothesis 1 - All genes H3K27ac and RNA-seq positive correlation
 #calculating overall Spearman correlation
 overall_cor <- cor.test( #calcs correlation coefficient and tests its stat sig
     integrated_df$h3k27ac_log2FC,
     integrated_df$log2FoldChange,
     method = "spearman", #assesses rank based association
-    alternative = "two.sided",
+    alternative = "two.sided", #tests for positive and negative correlation
     exact = FALSE
 )
 
 overall_cor
 
-##hypothesis 2
+##hypothesis 2 - Fibrosis-associated genes H3K27ac and RNA-seq positive correlation
 # Extract the combined fibrosis gene IDs
 fibrosis_ids <- gene_sets$ensembl_gene[
     gene_sets$analysis_set == "COMBINED_FIBROSIS"
@@ -50,15 +50,14 @@ fibrosis_cor
 
 ##testing whether difference is statistically unusual
 #initialize random test
-set.seed(123) 
-
+set.seed(123) #makes random sampling reproducible
 n_iterations <- 10000
 n_genes <- nrow(fibrosis_df)
 
 random_correlations <- numeric(n_iterations)
 
 #generate null distribution
-for (i in seq_len(n_iterations)) {
+for (i in seq_len(n_iterations)) { #length 10000
 
     random_indices <- sample( #random selection of 499 genes within our eligible gene list
         seq_len(nrow(integrated_df)),
@@ -110,7 +109,7 @@ individual_results <- data.frame(
 
 
 #calculating individual gene set correlations
-for (i in seq_along(individual_sets)) {
+for (i in seq_along(individual_sets)) { #seq_along() generates indices corresponding to vector length
 
     # Extract gene IDs for the current gene set
     ids <- gene_sets$ensembl_gene[
@@ -138,7 +137,7 @@ individual_null <- vector("list", length(individual_sets))
 names(individual_null) <- individual_sets
 
 #distributions
-for (i in seq_along(individual_sets)) {
+for (i in seq_along(individual_sets)) { #iterates over 5 gene sets
 
     # Determine current gene-set size
     n_genes <- individual_results$n_genes[i]
@@ -146,7 +145,7 @@ for (i in seq_along(individual_sets)) {
     # Initialize vector for random correlations
     random_rho <- numeric(n_iterations)
 
-    for (j in seq_len(n_iterations)) {
+    for (j in seq_len(n_iterations)) { #generates 10,000 random correlations per gene set with same sample size as gene set
 
         random_indices <- sample(
             seq_len(nrow(integrated_df)),

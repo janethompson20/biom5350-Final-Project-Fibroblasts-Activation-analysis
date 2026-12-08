@@ -1,8 +1,9 @@
 ###RNA-seq differential expression analysis 
 ##Loading libraries and tables
 #libraries 
-library(tximport)
-library(DESeq2)
+library(tximport) #imports transcript level quant and summarizes them at the gene level
+library(DESeq2) 
+library(ggplot2)
 
 #load sample metadata
 samples <- read.delim("data/metadata/rnaseq_samples.tsv")
@@ -38,9 +39,9 @@ samples$condition <- factor(samples$condition, levels = c("Unactivated", "Activa
 
 #constructing DESeq2 object
 dds <- DESeqDataSetFromTximport(
-    txi,
-    colData = samples,
-    design = ~ condition
+    txi, #RNA quantifications form tximport
+    colData = samples, #sample metadata
+    design = ~ condition 
 )
 
 dds
@@ -54,11 +55,11 @@ dds <- dds[keep, ] #removed 64.2% of genes which is reasonable for bulk
 
 dim(dds)
 
-#Run dds
+#Run differential expression analysis
 dds <- DESeq(dds)
 
 #Obtaining results
-res <- results(
+res <- results( #extracts differential exp results between unactivated and activated fibroblasts
     dds,
     contrast = c("condition", "Activated", "Unactivated"), 
     alpha = 0.05 #FDR significance threshold
@@ -69,7 +70,7 @@ summary(res)
 
 ##transformation and PCA
 # Variance-stabilizing transformation
-vsd <- vst(dds, blind = FALSE)
+vsd <- vst(dds, blind = FALSE) 
 
 # PCA using all retained genes
 pca_vst <- prcomp(t(assay(vsd)))
@@ -130,21 +131,18 @@ write.table(
     row.names = FALSE,
     quote = FALSE
 )
-
+#saving dds object
 saveRDS(dds, "data/processed/dds.rds")
 
 ##generating volcano plot
 #classifying by status
-res_df$status <- "Not significant"
+res_df$status <- "Not significant" #initially classifies every gene as non-sig
 
-res_df$status[which(res_df$padj < 0.05 &
+res_df$status[which(res_df$padj < 0.05 & 
                     res_df$log2FoldChange > 0)] <- "Upregulated"
 
 res_df$status[which(res_df$padj < 0.05 &
                     res_df$log2FoldChange < 0)] <- "Downregulated"
-
-#loading library
-library(ggplot2)
 
 #only including genes with padj
 volcano_df <- res_df[!is.na(res_df$padj), ]

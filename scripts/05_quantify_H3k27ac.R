@@ -1,7 +1,7 @@
 ###Calculating the mean H3K27ac signal across canonical promoters
 #loading libraries and data
 library(GenomicRanges)
-library(rtracklayer)
+library(rtracklayer) #functions for accessing genomic data formats like bigWig files
 
 #promoter coordinates
 promoter_ranges <- readRDS("data/processed/promoter_ranges.rds")
@@ -13,13 +13,13 @@ bw_activated <- BigWigFile(chip_samples$filepath[2])
 
 ##Calculating coverage of signal
 #unactivated 
-coverage_unactivated <- summary(
-    bw_unactivated,
-    promoter_ranges,
-    type = "coverage",
-    size = 1,
+coverage_unactivated <- summary( #summary() summarizes bw file within specified genomic intervals (here promoter_ranges)
+    bw_unactivated, #file being analyzed
+    promoter_ranges, #genomic regions to examine
+    type = "coverage", #calculates proportion of bases represented by bigWig entries
+    size = 1, #treats each promoter as a single window
     defaultValue = 0,
-    as = "matrix"
+    as = "matrix" #returns a matrix
 )
 #activated
 coverage_activated <- summary(
@@ -42,12 +42,13 @@ promoter_ranges_filtered <- promoter_ranges[keep]
 # Verify number of retained promoters
 length(promoter_ranges_filtered)
 
+##calculated H3K27ac signal mean
 #unactivated fibroblasts 
 signal_unactivated <- summary(
     bw_unactivated,
     promoter_ranges_filtered,
-    type = "mean",
-    size = 1,
+    type = "mean", #calculates average signal intentisy across the genomic interval
+    size = 1, #one mean value per promoter
     as = "matrix"
 )
 
