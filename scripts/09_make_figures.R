@@ -117,73 +117,6 @@ overall_scatterplot <- overall_scatterplot +
 fibrosis_scatterplot <- fibrosis_scatterplot +
     coord_cartesian(xlim = x_limits, ylim = y_limits)
 
-#----------------------------------------------------------------------------------------
-###Generating individual fibrosis gene set scatter plot figure 
-
-individual_membership <- subset(
-    gene_sets,
-    analysis_set != "COMBINED_FIBROSIS"
-)
-
-individual_df <- merge(
-    individual_membership,
-    integrated_df,
-    by.x = "ensembl_gene",
-    by.y = "gene_id"
-)
-
-set_labels <- c(
-    "ECM_REMODELING" = "ECM\nremodeling",
-    "GOBP_COLLAGEN_FIBRIL_ORGANIZATION" = "Collagen\norganization",
-    "GOBP_RESPONSE_TO_TRANSFORMING_GROWTH_FACTOR_BETA" = "Response to\nTGF-beta",
-    "HALLMARK_EPITHELIAL_MESENCHYMAL_TRANSITION" = "EMT",
-    "HALLMARK_TGF_BETA_SIGNALING" = "TGF-beta\nsignaling"
-)
-
-individual_scatterplots <- ggplot(
-    individual_df,
-    aes(x = h3k27ac_log2FC, y = log2FoldChange)
-) +
-    geom_point(color = "firebrick", alpha = 0.7, size = 1) +
-    geom_hline(yintercept = 0, linetype = "dashed") +
-    geom_vline(xintercept = 0, linetype = "dashed") +
-    facet_wrap(
-        ~ analysis_set,
-        ncol = 3,
-        labeller = labeller(analysis_set = set_labels)
-    ) +
-    theme_classic() +
-    theme(
-        strip.background = element_rect(fill = "grey95", color = "black"),
-        strip.text = element_text(face = "bold", size = 10),
-        aspect.ratio = 0.75
-    )
-
-# Extract individual gene-set statistics
-panel_stats <- subset(
-    correlation_results,
-    gene_set != "COMBINED_FIBROSIS"
-)
-
-panel_stats$analysis_set <- panel_stats$gene_set
-
-# Construct statistical labels
-panel_stats$label <- paste0(
-    "rho = ", round(panel_stats$observed_rho, 3),
-    "\nn = ", panel_stats$n_genes,
-    "\nFDR = ", signif(panel_stats$padj, 2)
-)
-
-# Add statistics to each panel
-individual_scatterplots <- individual_scatterplots +
-    geom_text(
-        data = panel_stats,
-        aes(x = -Inf, y = Inf, label = label),
-        inherit.aes = FALSE,
-        hjust = -0.1,
-        vjust = 1.2,
-        size = 3.5
-    )
 
 #--------------------------------------------------------------------------
 ###Random distribution plot 
@@ -232,9 +165,7 @@ combined_figure <- wrap_plots(
     A = overall_scatterplot,
     B = null_plot,
     C = fibrosis_scatterplot,
-    D = individual_scatterplots,
-    design = "ABC
-              DDD",
+    design = "ABC",
     heights = c(1, 1.7)
 ) +
     plot_annotation(tag_levels = "A") &
@@ -253,10 +184,6 @@ ggsave("results/figures/fibrosis_scatterplot.png",
        fibrosis_scatterplot,
        width = 7, height = 6, dpi = 300)
 
-ggsave("results/figures/individual_scatterplots.png",
-       individual_scatterplots,
-       width = 12, height = 8, dpi = 300)
-
 ggsave(
     "results/figures/fibrosis_null_distribution.png",
     plot = null_plot,
@@ -266,8 +193,8 @@ ggsave(
 ggsave(
     "results/figures/combined_figure.png",
     plot = combined_figure,
-    width = 16,
-    height = 12,
+    width = 15,
+    height = 5,
     dpi = 300
 )
 

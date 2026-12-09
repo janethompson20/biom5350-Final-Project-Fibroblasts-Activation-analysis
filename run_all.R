@@ -56,7 +56,6 @@ expected_outputs <- list(
     "09_make_figures.R" = c(
         "results/figures/overall_scatterplot.png",
         "results/figures/fibrosis_scatterplot.png",
-        "results/figures/individual_scatterplots.png",
         "results/figures/fibrosis_null_distribution.png",
         "results/figures/combined_figure.png"
     )
