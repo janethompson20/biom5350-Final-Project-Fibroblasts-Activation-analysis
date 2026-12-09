@@ -1,7 +1,10 @@
 # biom5350-Final-Project-Fibroblasts-Activation-analysis
 Author: Jane Thompson
+
 Date created: 12/02/2026
+
 Last modified: 12/09/2026
+
 Purpose: Integration of RNA-seq and H3K27ac ChIP-seq during fibroblast activation to determine the association of promoter H3K27ac and gene
 expression in all and fibrosis-assosicated genes. 
 
